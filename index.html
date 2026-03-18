@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الأستاذ أسامة العكور</title>
+  <meta name="description" content="أكاديمية تعليمية متخصصة في الرياضيات لطلاب التوجيهي في الأردن" />
+  <style>
+    :root{
+      --bg:#070707;
+      --bg-soft:#101010;
+      --card:#141414;
+      --line:rgba(255,255,255,.08);
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.64);
+      --yellow:#ffcc00;
+      --yellow-soft:rgba(255,204,0,.14);
+      --shadow:0 10px 35px rgba(0,0,0,.35);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Cairo","Noto Kufi Arabic","Tajawal","Segoe UI",Tahoma,sans-serif;
+      background: radial-gradient(circle at top, rgba(255,204,0,.08), transparent 20%), var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+
+    .container{width:min(1180px, calc(100% - 32px)); margin:auto}
+
+    .nav{
+      position:fixed; inset:0 0 auto 0; z-index:1000;
+      background:rgba(5,5,5,.75);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      min-height:78px; gap:24px;
+    }
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo{
+      width:54px; height:54px; border-radius:18px;
+      background:linear-gradient(135deg, var(--yellow), #ffe680);
+      color:#000; display:grid; place-items:center;
+      font-weight:900; box-shadow:0 0 28px rgba(255,204,0,.35);
+    }
+    .brand h1{margin:0; font-size:1.08rem; line-height:1.1}
+    .brand span{display:block; color:var(--yellow); font-size:.72rem; letter-spacing:.16em; margin-top:4px}
+    .nav-links{display:flex; gap:28px; flex-wrap:wrap}
+    .nav-links a{color:var(--muted); font-weight:700; transition:.25s}
+    .nav-links a:hover{color:var(--yellow)}
+
+    .hero{
+      min-height:100vh;
+      display:flex; align-items:center;
+      padding:120px 0 60px;
+      position:relative; overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), transparent 20%),
+        radial-gradient(circle at 15% 20%, rgba(255,204,0,.10), transparent 20%),
+        radial-gradient(circle at 85% 20%, rgba(255,204,0,.08), transparent 16%),
+        linear-gradient(135deg, #0c0c0c 0%, #080808 55%, #101010 100%);
+    }
+    .grid-bg::before{
+      content:""; position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.45), transparent 85%);
+      pointer-events:none;
+    }
+    .hero-wrap{position:relative; z-index:2; text-align:center}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid rgba(255,204,0,.22);
+      background:var(--yellow-soft);
+      color:var(--yellow);
+      padding:10px 18px;
+      border-radius:999px;
+      font-weight:800; font-size:.9rem;
+      box-shadow:0 0 24px rgba(255,204,0,.10);
+    }
+    .hero-title{margin:24px 0 14px; line-height:.95; font-weight:900; letter-spacing:-.03em}
+    .hero-title .small{display:block; font-size:1.35rem; color:var(--yellow); letter-spacing:.22em; margin-bottom:14px}
+    .hero-title .big{display:block; font-size:clamp(2.6rem, 8vw, 6.6rem)}
+    .hero-title .big span{color:var(--yellow); text-shadow:0 0 28px rgba(255,204,0,.18)}
+    .hero-sub{
+      width:min(760px, 100%); margin:0 auto 34px;
+      font-size:clamp(1rem, 2vw, 1.35rem);
+      color:var(--muted); line-height:2;
+    }
+    .hero-sub b{color:var(--yellow); font-weight:900}
+    .cta{display:flex; justify-content:center; gap:16px; flex-wrap:wrap}
+    .btn{
+      border:none; cursor:pointer; border-radius:18px;
+      padding:16px 26px; font-weight:900; transition:.25s ease;
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn-primary{background:var(--yellow); color:#000; box-shadow:0 0 30px rgba(255,204,0,.22)}
+    .btn-primary:hover{transform:translateY(-2px) scale(1.02)}
+    .btn-secondary{background:rgba(255,255,255,.04); color:#fff; border:1px solid var(--line)}
+    .btn-secondary:hover{background:rgba(255,255,255,.08)}
+
+    .float-symbol,.float-symbol-2{
+      position:absolute; color:rgba(255,204,0,.16); font-size:clamp(2rem, 6vw, 4.8rem);
+      font-weight:900; pointer-events:none; user-select:none;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .float-symbol{top:22%; right:7%}
+    .float-symbol-2{bottom:18%; left:6%}
+    @keyframes pulse{50%{opacity:.45; transform:translateY(-6px)}}
+
+    .math-layer{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+    .math-particle{
+      position:absolute; color:rgba(255,204,0,.18); font-weight:800;
+      animation: rise linear infinite;
+      text-shadow:0 0 12px rgba(255,204,0,.16);
+      user-select:none;
+    }
+    @keyframes rise{
+      from{transform:translateY(0) rotate(0deg); opacity:0}
+      8%{opacity:.8}
+      to{transform:translateY(-120vh) rotate(12deg); opacity:0}
+    }
+
+    .section{padding:110px 0; position:relative}
+    .section-title{text-align:center; margin-bottom:18px; font-size:clamp(2rem, 4vw, 3.4rem); font-weight:900}
+    .section-title span{color:var(--yellow)}
+    .section-sub{text-align:center; color:var(--muted); max-width:760px; margin:0 auto 56px; line-height:1.9}
+
+    .cards-3,.cards-4,.cards-6{display:grid; gap:24px}
+    .cards-3{grid-template-columns:repeat(3,1fr)}
+    .cards-4{grid-template-columns:repeat(4,1fr)}
+    .cards-6{grid-template-columns:repeat(3,1fr)}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+      transition:.28s ease;
+      position:relative; overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:auto -30% -70% auto; width:220px; height:220px;
+      background:radial-gradient(circle, rgba(255,204,0,.14), transparent 70%);
+      pointer-events:none;
+    }
+    .card:hover{transform:translateY(-8px); border-color:rgba(255,204,0,.35); box-shadow:0 18px 40px rgba(0,0,0,.42)}
+    .icon-box{
+      width:72px; height:72px; border-radius:22px; display:grid; place-items:center;
+      background:var(--yellow-soft); border:1px solid rgba(255,204,0,.15); color:var(--yellow);
+      font-size:1.9rem; margin-bottom:20px;
+    }
+    .card h3{margin:0 0 12px; font-size:1.7rem}
+    .card p{margin:0; color:var(--muted); line-height:1.9}
+    .card .link{display:inline-flex; gap:10px; align-items:center; color:var(--yellow); font-weight:900; margin-top:20px}
+
+    .school{background:linear-gradient(180deg, #0d0d0d 0%, #080808 100%)}
+    .features-strip{
+      background:linear-gradient(180deg, rgba(255,204,0,.04), transparent 85%);
+    }
+
+    .message-box{
+      display:grid; grid-template-columns:1.1fr .9fr; overflow:hidden;
+      border-radius:32px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--line); box-shadow:var(--shadow);
+    }
+    .message-text{padding:56px}
+    .message-text h3{font-size:clamp(2rem, 3vw, 3rem); margin:0 0 24px}
+    .quote{font-size:1.2rem; color:var(--yellow); font-weight:900; line-height:2; margin-bottom:16px}
+    .message-text p{color:var(--muted); line-height:2; font-size:1.05rem}
+    .signature{display:flex; align-items:center; gap:14px; margin-top:28px}
+    .signature-badge{
+      width:64px; height:64px; border-radius:18px; background:var(--yellow); color:#000;
+      display:grid; place-items:center; font-weight:900; box-shadow:0 0 24px rgba(255,204,0,.24)
+    }
+    .message-visual{
+      min-height:420px; position:relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,204,0,.18), transparent 20%),
+        linear-gradient(135deg, #0f0f0f, #060606 65%);
+      display:grid; place-items:center;
+    }
+    .teacher-frame{
+      width:min(84%, 380px); aspect-ratio:4/5; border-radius:28px;
+      border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      display:flex; align-items:center; justify-content:center; text-align:center;
+      padding:24px; color:var(--muted); line-height:1.9;
+      box-shadow:var(--shadow);
+    }
+
+    .stats{
+      background:var(--yellow); color:#000;
+      padding:58px 0;
+    }
+    .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
+    .stat{text-align:center}
+    .stat strong{display:block; font-size:clamp(2rem, 4vw, 3.7rem); font-weight:900}
+    .stat span{font-weight:800; opacity:.72}
+
+    .contact-wrap{max-width:860px; margin:auto}
+    .form-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .input, .textarea, .select{
+      width:100%; background:rgba(255,255,255,.04); border:1px solid var(--line);
+      border-radius:18px; padding:16px 18px; color:#fff; outline:none; transition:.22s;
+    }
+    .input:focus,.textarea:focus,.select:focus{border-color:rgba(255,204,0,.42); box-shadow:0 0 0 3px rgba(255,204,0,.08)}
+    .textarea{min-height:140px; resize:vertical}
+    .submit{width:100%; justify-content:center; margin-top:10px}
+
+    footer{
+      border-top:1px solid var(--line); background:#050505; padding:80px 0 28px;
+    }
+    .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:30px}
+    .footer-title{margin:0 0 18px; font-size:1.15rem}
+    .footer-col a,.footer-col p,.footer-col li{color:var(--muted); line-height:2; list-style:none; padding:0; margin:0}
+    .socials{display:flex; gap:12px; margin-top:18px}
+    .social{
+      width:46px; height:46px; border-radius:16px; display:grid; place-items:center;
+      background:rgba(255,255,255,.04); border:1px solid var(--line); transition:.25s;
+    }
+    .social:hover{background:var(--yellow); color:#000; border-color:transparent}
+    .copyright{margin-top:30px; padding-top:20px; border-top:1px solid var(--line); text-align:center; color:rgba(255,255,255,.28)}
+
+    .reveal{opacity:0; transform:translateY(18px); transition:.6s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    @media (max-width: 1000px){
+      .cards-4{grid-template-columns:repeat(2,1fr)}
+      .cards-6{grid-template-columns:repeat(2,1fr)}
+      .message-box,.footer-grid{grid-template-columns:1fr 1fr}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 760px){
+      .nav-inner{min-height:70px}
+      .nav-links{display:none}
+      .cards-3,.cards-4,.cards-6,.message-box,.footer-grid,.form-grid,.stats-grid{grid-template-columns:1fr}
+      .message-text{padding:28px}
+      .section{padding:84px 0}
+      .hero{padding-top:110px}
+      .btn{width:100%; justify-content:center}
+      .cta{flex-direction:column}
+      .teacher-frame{width:88%; min-height:280px}
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const APP_CONFIG = {
+      appName: 'منصة الأستاذ أسامة العكور',
+      description: 'أكاديمية تعليمية متخصصة في الرياضيات لطلاب التوجيهي في الأردن',
+      geminiApiKey: 'ضع_هنا_GEMINI_API_KEY_إذا_أردت_ربطه_لاحقًا',
+      appUrl: 'ضع_هنا_APP_URL_إذا_احتجته_لاحقًا'
+    };
+  </script>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo">OA</div>
+        <div>
+          <h1>أسامة العكور<span>AL-AKOUR ACADEMY</span></h1>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#generations">الأجيال</a>
+        <a href="#school">المدرسة الإلكترونية</a>
+        <a href="#features">لماذا نحن</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero grid-bg" id="home">
+    <div class="math-layer" id="mathLayer"></div>
+    <div class="float-symbol">f(x)=∫</div>
+    <div class="float-symbol-2">lim x→∞</div>
+    <div class="container hero-wrap">
+      <div class="pill">★ المنصة التعليمية الأولى في الأردن</div>
+      <h2 class="hero-title">
+        <span class="small">الأستاذ</span>
+        <span class="big">أسامة <span>العكور</span></span>
+      </h2>
+      <p class="hero-sub">
+        منصة تعليمية متكاملة لطلاب التوجيهي في الأردن تجمع بين <b>الشرح الاحترافي</b> و<b>الاختبارات المكثفة</b> و<b>المدرسة الإلكترونية</b> للوصول لأعلى النتائج في الرياضيات
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#generations">ابدأ التعلم الآن ←</a>
+        <a class="btn btn-secondary" href="#school">الدخول للمدرسة الإلكترونية</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="generations">
+    <div class="container">
+      <h2 class="section-title">اختر <span>جيلك الدراسي</span></h2>
+      <p class="section-sub">محتوى منظم ومخصص لكل جيل حتى تلاقي شرحك واختباراتك وموادك التعليمية بشكل سريع وواضح</p>
+      <div class="cards-3">
+        <article class="card">
+          <div class="icon-box">2008</div>
+          <h3>جيل 2008</h3>
+          <p>مسار كامل للدروس والاختبارات والمراجعات النهائية مع تقسيم مريح وواضح للطالب</p>
+          <a class="link" href="#school">دخول المنصة ←</a>
+        </article>
+        <article class="card">
+          <div class="icon-box">2009</div>
+          <h3>جيل 2009</h3>
+          <p>وصول سريع للمحاضرات والامتحانات الإلكترونية وبنك الأسئلة ضمن تجربة تعليمية احترافية</p>
+          <a class="link" href="#school">دخول المنصة ←</a>
+        </article>
+        <article class="card">
+          <div class="icon-box">2010</div>
+          <h3>جيل 2010</h3>
+          <p>واجهة مستقلة للطالب الجديد مع بناء تدريجي للمحتوى وتأسيس قوي في الرياضيات</p>
+          <a class="link" href="#school">دخول المنصة ←</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section school reveal" id="school">
+    <div class="container">
+      <h2 class="section-title">المدرسة <span>الإلكترونية</span></h2>
+      <p class="section-sub">لوحة تعليمية حديثة فيها كل شيء يحتاجه الطالب من حصص واختبارات وملخصات ومتابعة</p>
+      <div class="cards-6">
+        <article class="card"><div class="icon-box">▶</div><h3>الحصص المباشرة</h3><p>تفاعل مباشر مع الأستاذ داخل بيئة منظمة وواضحة</p></article>
+        <article class="card"><div class="icon-box">🎥</div><h3>المحاضرات المسجلة</h3><p>دروس متاحة في أي وقت مع ترتيب مناسب وسهل الوصول</p></article>
+        <article class="card"><div class="icon-box">✓</div><h3>الاختبارات الإلكترونية</h3><p>امتحانات محاكية لطبيعة الأسئلة الحقيقية مع تقييم سريع</p></article>
+        <article class="card"><div class="icon-box">📚</div><h3>بنك الأسئلة</h3><p>كمية كبيرة من الأسئلة التدريبية المصنفة بحسب الدروس والوحدات</p></article>
+        <article class="card"><div class="icon-box">📝</div><h3>الملخصات</h3><p>ملفات مختصرة ومركزة للمراجعة قبل الامتحان</p></article>
+        <article class="card"><div class="icon-box">📈</div><h3>تتبع تقدم الطالب</h3><p>إظهار مستوى الطالب وإنجازه داخل المنصة بشكل واضح</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features-strip reveal" id="features">
+    <div class="container">
+      <h2 class="section-title">لماذا منصة <span>العكوريات</span>؟</h2>
+      <p class="section-sub">لأن الهدف مش شرح المادة فقط الهدف يكون عند الطالب ثقة وفهم وتدريب حقيقي على نمط الامتحان</p>
+      <div class="cards-4">
+        <article class="card"><div class="icon-box">★</div><h3>شرح مبسط وقوي</h3><p>تفكيك الأفكار الصعبة بأسلوب سهل ومباشر وقريب من عقل الطالب</p></article>
+        <article class="card"><div class="icon-box">🛡</div><h3>تدريب على نمط الوزارة</h3><p>تركيز على شكل الأسئلة المتوقعة وآلية التفكير السليم بالإجابة</p></article>
+        <article class="card"><div class="icon-box">⚡</div><h3>اختبارات محاكية</h3><p>قياس مستوى الطالب أول بأول مع تجربة إلكترونية مريحة وسريعة</p></article>
+        <article class="card"><div class="icon-box">👥</div><h3>متابعة مستمرة</h3><p>بيئة تعليمية تساعد الطالب يعرف وين قوته ووين يحتاج يركز أكثر</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="message">
+    <div class="container">
+      <div class="message-box">
+        <div class="message-text">
+          <h3>رسالة <span style="color:var(--yellow)">الأستاذ</span></h3>
+          <div class="quote">أهلاً بكم في منصة الأستاذ أسامة العكور التعليمية</div>
+          <p>هدفي أن أصل بطلاب التوجيهي إلى أعلى العلامات في الرياضيات من خلال شرح واضح وتدريب مكثف وأسئلة تحاكي الامتحان الوزاري</p>
+          <p>هاي المنصة معمولة حتى تكون تجربة الطالب أسرع وأوضح وأقوى من أي طريقة تقليدية وتخليه مركز على هدفه من أول يوم لآخر امتحان</p>
+          <div class="signature">
+            <div class="signature-badge">OA</div>
+            <div>
+              <div style="font-weight:900;font-size:1.15rem">أسامة العكور</div>
+              <div style="color:var(--yellow);font-weight:800;letter-spacing:.12em;font-size:.78rem">MATHEMATICS EXPERT</div>
+            </div>
+          </div>
+        </div>
+        <div class="message-visual">
+          <div class="teacher-frame">
+            مكان صورة الأستاذ<br>
+            تقدر تبدل هذا الجزء لاحقًا بصورة حقيقية أو بوستر خاص بالهوية البصرية
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats reveal">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><strong>+15000</strong><span>طالب وطالبة</span></div>
+        <div class="stat"><strong>+5000</strong><span>سؤال تدريبي</span></div>
+        <div class="stat"><strong>+300</strong><span>اختبار إلكتروني</span></div>
+        <div class="stat"><strong>100%</strong><span>تغطية للمنهاج</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="contact">
+    <div class="container contact-wrap">
+      <h2 class="section-title">تواصل <span>معنا</span></h2>
+      <p class="section-sub">ممكن تستخدم هذا القسم لاستقبال رسائل الطلاب أو تحويله لاحقًا لفورم واتساب أو نموذج تسجيل</p>
+      <form onsubmit="event.preventDefault(); alert('تم إرسال الرسالة بشكل تجريبي داخل نسخة HTML الثابتة');">
+        <div class="form-grid">
+          <input class="input" type="text" placeholder="اسم الطالب" />
+          <input class="input" type="text" placeholder="رقم الهاتف" />
+        </div>
+        <div style="margin-top:18px">
+          <select class="select">
+            <option>اختر الجيل الدراسي</option>
+            <option>جيل 2008</option>
+            <option>جيل 2009</option>
+            <option>جيل 2010</option>
+          </select>
+        </div>
+        <div style="margin-top:18px">
+          <textarea class="textarea" placeholder="رسالتك"></textarea>
+        </div>
+        <button class="btn btn-primary submit" type="submit">إرسال الرسالة</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:12px">
+            <div class="logo">OA</div>
+            <div>
+              <h1 style="margin:0;font-size:1.15rem">منصة الأستاذ أسامة العكور</h1>
+            </div>
+          </div>
+          <p>أكاديمية رقمية احترافية لتدريس الرياضيات لطلاب التوجيهي بهوية قوية بالأسود والأصفر والأبيض</p>
+          <div class="socials">
+            <a class="social" href="#">f</a>
+            <a class="social" href="#">in</a>
+            <a class="social" href="#">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">روابط سريعة</h4>
+          <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#generations">الأجيال</a></li>
+            <li><a href="#school">المدرسة الإلكترونية</a></li>
+            <li><a href="#features">لماذا نحن</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">الأجيال</h4>
+          <ul>
+            <li><a href="#">جيل 2008</a></li>
+            <li><a href="#">جيل 2009</a></li>
+            <li><a href="#">جيل 2010</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">تواصل معنا</h4>
+          <ul>
+            <li>07XXXXXXXX</li>
+            <li>info@osama-math.com</li>
+            <li>الدعم الفني المباشر</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> منصة الأستاذ أسامة العكور جميع الحقوق محفوظة</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const symbols = ['∫','Σ','√','π','∞','Δ','θ','λ','x²','y=mx+b'];
+    const layer = document.getElementById('mathLayer');
+    for(let i=0;i<18;i++){
+      const el = document.createElement('span');
+      el.className = 'math-particle';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random()*100 + '%';
+      el.style.top = 100 + Math.random()*40 + '%';
+      el.style.fontSize = (18 + Math.random()*24) + 'px';
+      el.style.animationDuration = (12 + Math.random()*12) + 's';
+      el.style.animationDelay = (Math.random()*10) + 's';
+      layer.appendChild(el);
+    }
+
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
